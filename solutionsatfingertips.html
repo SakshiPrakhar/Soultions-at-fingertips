@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Solutions at Fingertips | Management Consultancy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --ink:     #0D1117;
+  --paper:   #F8F5F0;
+  --gold:    #B8952A;
+  --gold-lt: #E8D5A3;
+  --slate:   #1C2B3A;
+  --mist:    #E4E8EC;
+  --white:   #FFFFFF;
+  --accent:  #C5402B;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; width: 100%; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.25rem 4rem;
+  background: rgba(248,245,240,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(184,149,42,0.2);
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--slate);
+  letter-spacing: 0.02em;
+}
+.logo span { color: var(--gold); }
+
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--slate);
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--gold); }
+
+.nav-cta {
+  background: var(--slate);
+  color: var(--white) !important;
+  padding: 0.55rem 1.4rem;
+  border-radius: 2px;
+  transition: background 0.2s !important;
+}
+.nav-cta:hover { background: var(--gold) !important; color: var(--white) !important; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 10rem 5rem 6rem 7rem;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.2s forwards;
+}
+.hero-tag::before {
+  content: '';
+  display: block;
+  width: 2.5rem;
+  height: 1px;
+  background: var(--gold);
+}
+.hero-tag span {
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 5vw, 5rem);
+  line-height: 1.08;
+  font-weight: 900;
+  color: var(--slate);
+  margin-bottom: 1.75rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.4s forwards;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.hero-sub {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: #4A5568;
+  max-width: 420px;
+  margin-bottom: 3rem;
+  font-weight: 300;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.6s forwards;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 1rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.8s forwards;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--white);
+  padding: 0.85rem 2.2rem;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transition: all 0.25s;
+  border: 2px solid var(--gold);
+}
+.btn-primary:hover { background: transparent; color: var(--gold); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--slate);
+  padding: 0.85rem 2.2rem;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  border: 2px solid var(--slate);
+  transition: all 0.25s;
+}
+.btn-outline:hover { background: var(--slate); color: var(--white); }
+
+.hero-stats {
+  display: flex;
+  gap: 3rem;
+  margin-top: 4rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--mist);
+  opacity: 0;
+  animation: fadeUp 0.8s 1s forwards;
+}
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--slate);
+}
+.stat-num span { color: var(--gold); }
+.stat-label { font-size: 0.78rem; color: #6B7280; letter-spacing: 0.05em; text-transform: uppercase; margin-top: 0.2rem; }
+
+/* Hero right — geometric composition */
+.hero-right {
+  position: relative;
+  overflow: hidden;
+}
+.hero-right::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--slate);
+  clip-path: polygon(8% 0%, 100% 0%, 100% 100%, 0% 100%);
+}
+.hero-img-wrap {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(8% 0%, 100% 0%, 100% 100%, 0% 100%);
+  overflow: hidden;
+}
+.hero-img-wrap img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0.25;
+  filter: grayscale(40%);
+}
+
+/* Decorative grid lines */
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(8% 0%, 100% 0%, 100% 100%, 0% 100%);
+  background-image:
+    linear-gradient(rgba(184,149,42,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(184,149,42,0.06) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.hero-badge {
+  position: absolute;
+  bottom: 4rem;
+  right: 4rem;
+  width: 9rem; height: 9rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(184,149,42,0.5);
+  border-radius: 50%;
+  opacity: 0;
+  animation: fadeIn 1s 1.2s forwards;
+}
+.hero-badge-inner {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--gold);
+  line-height: 1;
+}
+.hero-badge-text {
+  font-size: 0.62rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+  text-align: center;
+  margin-top: 0.4rem;
+}
+
+/* ── MARQUEE BAND ── */
+.marquee-band {
+  background: var(--gold);
+  padding: 0.9rem 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.marquee-track {
+  display: inline-flex;
+  gap: 2rem;
+  animation: marquee 28s linear infinite;
+}
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 2rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--white);
+  font-weight: 500;
+}
+.marquee-dot {
+  width: 4px; height: 4px;
+  background: rgba(255,255,255,0.5);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ── ABOUT ── */
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+
+.about-left {
+  background: var(--slate);
+  padding: 6rem 5rem 6rem 7rem;
+  position: relative;
+  overflow: hidden;
+}
+.about-left::before {
+  content: '"';
+  position: absolute;
+  top: -1rem; left: 3rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 22rem;
+  color: rgba(184,149,42,0.07);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.about-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+.about-tag::before {
+  content: '';
+  display: block;
+  width: 2rem;
+  height: 1px;
+  background: var(--gold);
+}
+.about-tag span {
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.about-left h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.2;
+  margin-bottom: 1.75rem;
+}
+.about-left h2 em { font-style: italic; color: var(--gold); }
+
+.about-left p {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.7);
+  font-weight: 300;
+  margin-bottom: 1.25rem;
+}
+
+.about-pillars {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+.pillar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1.25rem;
+  border: 1px solid rgba(184,149,42,0.2);
+  border-radius: 3px;
+  transition: border-color 0.2s, background 0.2s;
+}
+.pillar:hover { border-color: var(--gold); background: rgba(184,149,42,0.05); }
+.pillar-icon {
+  width: 2.2rem; height: 2.2rem;
+  background: rgba(184,149,42,0.15);
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 0.9rem;
+}
+.pillar-text { font-size: 0.9rem; color: rgba(255,255,255,0.85); font-weight: 400; }
+
+.about-right {
+  padding: 6rem 7rem 6rem 5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--paper);
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+.value-card {
+  padding: 1.75rem;
+  border: 1px solid var(--mist);
+  border-radius: 3px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.25s, transform 0.25s;
+  cursor: default;
+}
+.value-card:hover { border-color: var(--gold-lt); transform: translateY(-3px); }
+.value-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%; height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+.value-card:hover::after { transform: scaleX(1); }
+.value-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: var(--mist);
+  line-height: 1;
+  margin-bottom: 0.75rem;
+}
+.value-title {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--slate);
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.02em;
+}
+.value-desc {
+  font-size: 0.82rem;
+  color: #6B7280;
+  line-height: 1.6;
+}
+
+/* ── SERVICES ── */
+.services {
+  padding: 7rem 7rem;
+  background: var(--white);
+}
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 4rem;
+}
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+.section-tag::before {
+  content: '';
+  display: block;
+  width: 2rem;
+  height: 1px;
+  background: var(--gold);
+}
+.section-tag span {
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 700;
+  color: var(--slate);
+  line-height: 1.2;
+}
+.section-title em { font-style: italic; color: var(--gold); }
+.section-sub {
+  font-size: 0.9rem;
+  color: #6B7280;
+  max-width: 280px;
+  text-align: right;
+  line-height: 1.6;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5px;
+  background: var(--mist);
+}
+.service-card {
+  background: var(--white);
+  padding: 2.75rem 2.25rem;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+  cursor: default;
+}
+.service-card:hover { background: var(--slate); }
+.service-card:hover .s-num,
+.service-card:hover .s-title,
+.service-card:hover .s-desc,
+.service-card:hover .s-list li { color: rgba(255,255,255,0.9); }
+.service-card:hover .s-num { color: var(--gold); opacity: 1; }
+.service-card:hover .s-icon { background: rgba(184,149,42,0.15); }
+
+.s-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: var(--mist);
+  line-height: 1;
+  margin-bottom: 1.5rem;
+  transition: color 0.3s;
+}
+.s-icon {
+  width: 3rem; height: 3rem;
+  background: var(--paper);
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  margin-bottom: 1.25rem;
+  transition: background 0.3s;
+}
+.s-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--slate);
+  margin-bottom: 0.85rem;
+  transition: color 0.3s;
+}
+.s-desc {
+  font-size: 0.875rem;
+  color: #6B7280;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+  transition: color 0.3s;
+}
+.s-list { list-style: none; }
+.s-list li {
+  font-size: 0.8rem;
+  color: #9CA3AF;
+  padding: 0.35rem 0;
+  border-top: 1px solid var(--mist);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  transition: color 0.3s, border-color 0.3s;
+}
+.s-list li::before {
+  content: '→';
+  color: var(--gold);
+  font-size: 0.7rem;
+  flex-shrink: 0;
+}
+.service-card:hover .s-list li { border-top-color: rgba(255,255,255,0.1); }
+
+/* ── PROCESS ── */
+.process {
+  padding: 7rem;
+  background: var(--paper);
+}
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin-top: 4rem;
+  position: relative;
+}
+.process-steps::before {
+  content: '';
+  position: absolute;
+  top: 2.5rem;
+  left: 12.5%;
+  right: 12.5%;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-lt), var(--gold));
+  z-index: 0;
+}
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+.step-circle {
+  width: 5rem; height: 5rem;
+  background: var(--white);
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.75rem;
+  position: relative;
+  font-size: 1.4rem;
+}
+.step-num {
+  position: absolute;
+  top: -0.5rem; right: -0.5rem;
+  width: 1.5rem; height: 1.5rem;
+  background: var(--gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--white);
+}
+.step-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--slate);
+  margin-bottom: 0.6rem;
+}
+.step-desc {
+  font-size: 0.82rem;
+  color: #6B7280;
+  line-height: 1.65;
+}
+
+/* ── INDUSTRIES ── */
+.industries {
+  background: var(--slate);
+  padding: 7rem;
+}
+.industries .section-tag span { color: var(--gold); }
+.industries .section-title { color: var(--white); }
+
+.ind-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: rgba(255,255,255,0.05);
+  margin-top: 3.5rem;
+}
+.ind-card {
+  background: var(--slate);
+  padding: 2.5rem 1.75rem;
+  border: 1px solid rgba(255,255,255,0.06);
+  transition: background 0.25s, border-color 0.25s;
+  cursor: default;
+}
+.ind-card:hover { background: rgba(184,149,42,0.08); border-color: rgba(184,149,42,0.3); }
+.ind-icon { font-size: 2rem; margin-bottom: 1.25rem; display: block; }
+.ind-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.6rem;
+}
+.ind-desc { font-size: 0.8rem; color: rgba(255,255,255,0.45); line-height: 1.65; }
+
+/* ── TESTIMONIALS ── */
+.testimonials {
+  padding: 7rem;
+  background: var(--white);
+}
+.testi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 4rem;
+}
+.testi-card {
+  padding: 2.5rem;
+  background: var(--paper);
+  border-radius: 3px;
+  position: relative;
+  border: 1px solid var(--mist);
+  transition: border-color 0.25s, transform 0.25s;
+}
+.testi-card:hover { border-color: var(--gold-lt); transform: translateY(-4px); }
+.testi-quote {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  color: var(--gold-lt);
+  line-height: 0.8;
+  margin-bottom: 1rem;
+}
+.testi-text {
+  font-size: 0.92rem;
+  color: #4A5568;
+  line-height: 1.75;
+  font-style: italic;
+  margin-bottom: 2rem;
+}
+.testi-author {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.testi-avatar {
+  width: 2.75rem; height: 2.75rem;
+  background: var(--slate);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+.testi-name { font-size: 0.88rem; font-weight: 500; color: var(--slate); }
+.testi-role { font-size: 0.75rem; color: #9CA3AF; margin-top: 0.1rem; }
+.testi-stars {
+  display: flex;
+  gap: 0.2rem;
+  margin-bottom: 1rem;
+}
+.star { color: var(--gold); font-size: 0.85rem; }
+
+/* ── CTA BAND ── */
+.cta-band {
+  background: var(--gold);
+  padding: 5rem 7rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 3rem;
+}
+.cta-band h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.2;
+}
+.cta-band h2 em { font-style: italic; }
+.cta-band p {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.8);
+  margin-top: 0.75rem;
+  font-weight: 300;
+}
+.cta-btns { display: flex; flex-direction: column; gap: 0.85rem; align-items: center; }
+.btn-white {
+  background: var(--white);
+  color: var(--gold);
+  padding: 0.9rem 2.4rem;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  white-space: nowrap;
+  border: 2px solid var(--white);
+  transition: all 0.25s;
+}
+.btn-white:hover { background: transparent; color: var(--white); }
+
+/* ── CONTACT ── */
+.contact {
+  padding: 7rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  background: var(--paper);
+}
+.contact-info {}
+.contact-info h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 700;
+  color: var(--slate);
+  line-height: 1.2;
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.contact-info p {
+  font-size: 0.95rem;
+  color: #6B7280;
+  line-height: 1.75;
+  margin-bottom: 2.5rem;
+}
+.contact-details { display: flex; flex-direction: column; gap: 1.25rem; }
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem;
+  background: var(--white);
+  border: 1px solid var(--mist);
+  border-radius: 3px;
+}
+.contact-item-icon {
+  width: 2.4rem; height: 2.4rem;
+  background: rgba(184,149,42,0.1);
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+.contact-item-text { font-size: 0.88rem; color: var(--slate); }
+.contact-item-label { font-size: 0.72rem; color: #9CA3AF; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.15rem; }
+
+.contact-form { display: flex; flex-direction: column; gap: 1.25rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.form-group { display: flex; flex-direction: column; gap: 0.45rem; }
+.form-group label { font-size: 0.78rem; font-weight: 500; color: var(--slate); letter-spacing: 0.05em; text-transform: uppercase; }
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--mist);
+  border-radius: 2px;
+  background: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  color: var(--slate);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border-color: var(--gold); }
+.form-group textarea { resize: vertical; min-height: 130px; }
+.btn-submit {
+  background: var(--slate);
+  color: var(--white);
+  padding: 1rem 2.5rem;
+  border: none;
+  border-radius: 2px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.25s;
+  align-self: flex-start;
+  border: 2px solid var(--slate);
+}
+.btn-submit:hover { background: var(--gold); border-color: var(--gold); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--ink);
+  padding: 4rem 7rem 2rem;
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.footer-brand .logo { font-size: 1.2rem; margin-bottom: 1rem; display: block; }
+.footer-brand p { font-size: 0.82rem; color: rgba(255,255,255,0.4); line-height: 1.7; max-width: 280px; }
+.footer-col h4 { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 1.25rem; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+.footer-col ul a { text-decoration: none; font-size: 0.83rem; color: rgba(255,255,255,0.45); transition: color 0.2s; }
+.footer-col ul a:hover { color: var(--gold); }
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1.75rem;
+}
+.footer-bottom p { font-size: 0.78rem; color: rgba(255,255,255,0.25); }
+.footer-socials { display: flex; gap: 1rem; }
+.social-btn {
+  width: 2.2rem; height: 2.2rem;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.45);
+  text-decoration: none;
+  transition: border-color 0.2s, color 0.2s;
+}
+.social-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ── KEYFRAMES ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ── SCROLL REVEAL ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  nav { padding: 1.25rem 2.5rem; }
+  .nav-links { gap: 1.5rem; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-left { padding: 9rem 3rem 5rem; }
+  .hero-right { display: none; }
+  .about { grid-template-columns: 1fr; }
+  .about-left { padding: 5rem 3rem; }
+  .about-right { padding: 5rem 3rem; }
+  .services { padding: 5rem 3rem; }
+  .services-grid { grid-template-columns: 1fr 1fr; }
+  .process { padding: 5rem 3rem; }
+  .process-steps { grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .process-steps::before { display: none; }
+  .industries { padding: 5rem 3rem; }
+  .ind-grid { grid-template-columns: 1fr 1fr; }
+  .testimonials { padding: 5rem 3rem; }
+  .testi-grid { grid-template-columns: 1fr; }
+  .cta-band { padding: 4rem 3rem; grid-template-columns: 1fr; }
+  .contact { padding: 5rem 3rem; grid-template-columns: 1fr; gap: 3rem; }
+  footer { padding: 3rem 3rem 1.5rem; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .section-header { flex-direction: column; align-items: flex-start; }
+  .section-sub { text-align: left; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Solutions<span>at</span>Fingertips</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#industries">Industries</a></li>
+    <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-tag"><span>Management Consultancy</span></div>
+    <h1>Transforming<br/><em>Complexity</em><br/>Into Clarity</h1>
+    <p class="hero-sub">We partner with organisations to solve their most critical challenges — from strategy and operations to leadership and change. Practical. Precise. Proven.</p>
+    <div class="hero-btns">
+      <a href="#services" class="btn-primary">Our Services</a>
+      <a href="#contact" class="btn-outline">Free Consultation</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">200<span>+</span></div>
+        <div class="stat-label">Projects Delivered</div>
+      </div>
+      <div>
+        <div class="stat-num">98<span>%</span></div>
+        <div class="stat-label">Client Satisfaction</div>
+      </div>
+      <div>
+        <div class="stat-num">15<span>+</span></div>
+        <div class="stat-label">Years of Experience</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-wrap">
+      <img src="https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?w=900&q=80" alt="Consulting team"/>
+    </div>
+    <div class="hero-grid"></div>
+    <div class="hero-badge">
+      <div class="hero-badge-inner">SAF</div>
+      <div class="hero-badge-text">Certified<br/>Consultants</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-band" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item">Strategic Planning <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Operational Excellence <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Change Management <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Financial Advisory <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Digital Transformation <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Leadership Development <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Risk Management <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Market Entry Strategy <span class="marquee-dot"></span></span>
+    <!-- duplicate for seamless loop -->
+    <span class="marquee-item">Strategic Planning <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Operational Excellence <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Change Management <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Financial Advisory <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Digital Transformation <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Leadership Development <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Risk Management <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Market Entry Strategy <span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-left">
+    <div class="about-tag"><span>Who We Are</span></div>
+    <h2>A Firm Built on <em>Insight</em> and Integrity</h2>
+    <p>Solutions at Fingertips is a boutique management consultancy dedicated to helping businesses of all sizes navigate complexity, unlock growth, and build lasting competitive advantage.</p>
+    <p>We don't believe in generic frameworks. Every engagement begins with listening — understanding your unique challenges, culture, and ambitions before we propose a single solution.</p>
+    <div class="about-pillars">
+      <div class="pillar"><div class="pillar-icon">🎯</div><div class="pillar-text">Outcomes-first approach — we measure success by your results</div></div>
+      <div class="pillar"><div class="pillar-icon">🤝</div><div class="pillar-text">Embedded partnership — we work alongside your team, not above it</div></div>
+      <div class="pillar"><div class="pillar-icon">⚡</div><div class="pillar-text">Agile delivery — fast, iterative, and responsive to what emerges</div></div>
+    </div>
+  </div>
+  <div class="about-right">
+    <div class="section-tag"><span>Our Principles</span></div>
+    <div class="section-title" style="margin-bottom:0">What Sets Us <em>Apart</em></div>
+    <div class="values-grid">
+      <div class="value-card reveal">
+        <div class="value-number">01</div>
+        <div class="value-title">Evidence-Based</div>
+        <div class="value-desc">Every recommendation is grounded in data, research, and proven methodologies.</div>
+      </div>
+      <div class="value-card reveal">
+        <div class="value-number">02</div>
+        <div class="value-title">Client-Centred</div>
+        <div class="value-desc">Your goals drive every conversation, decision, and deliverable we produce.</div>
+      </div>
+      <div class="value-card reveal">
+        <div class="value-number">03</div>
+        <div class="value-title">Transparent</div>
+        <div class="value-desc">Clear communication, honest timelines, and no hidden costs — ever.</div>
+      </div>
+      <div class="value-card reveal">
+        <div class="value-number">04</div>
+        <div class="value-title">Impact-Driven</div>
+        <div class="value-desc">We stay until the change is embedded — not just presented in a slide deck.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-header">
+    <div>
+      <div class="section-tag"><span>What We Do</span></div>
+      <div class="section-title">Our <em>Core</em> Services</div>
+    </div>
+    <p class="section-sub">Each service is tailored to your organisation's specific context and goals.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="s-num">01</div>
+      <div class="s-icon">📊</div>
+      <div class="s-title">Strategy & Planning</div>
+      <div class="s-desc">Develop robust strategies that align leadership, resources, and market opportunities for sustainable growth.</div>
+      <ul class="s-list">
+        <li>Corporate & business unit strategy</li>
+        <li>Market entry & expansion</li>
+        <li>Competitive positioning</li>
+        <li>Strategic roadmaps</li>
+      </ul>
+    </div>
+    <div class="service-card reveal">
+      <div class="s-num">02</div>
+      <div class="s-icon">⚙️</div>
+      <div class="s-title">Operations & Efficiency</div>
+      <div class="s-desc">Streamline processes, reduce waste, and build operational systems that scale without breaking.</div>
+      <ul class="s-list">
+        <li>Process redesign & optimisation</li>
+        <li>Supply chain improvement</li>
+        <li>Cost reduction programmes</li>
+        <li>Performance management</li>
+      </ul>
+    </div>
+    <div class="service-card reveal">
+      <div class="s-num">03</div>
+      <div class="s-icon">🔄</div>
+      <div class="s-title">Change Management</div>
+      <div class="s-desc">Guide your organisation through transformation with structured change programmes that people actually embrace.</div>
+      <ul class="s-list">
+        <li>Change readiness assessment</li>
+        <li>Stakeholder engagement</li>
+        <li>Communication planning</li>
+        <li>Adoption & sustainment</li>
+      </ul>
+    </div>
+    <div class="service-card reveal">
+      <div class="s-num">04</div>
+      <div class="s-icon">💼</div>
+      <div class="s-title">Financial Advisory</div>
+      <div class="s-desc">Strengthen financial discipline, improve forecasting, and maximise the value of every capital decision.</div>
+      <ul class="s-list">
+        <li>Financial modelling & analysis</li>
+        <li>Budgeting & forecasting</li>
+        <li>M&A due diligence</li>
+        <li>Profitability improvement</li>
+      </ul>
+    </div>
+    <div class="service-card reveal">
+      <div class="s-num">05</div>
+      <div class="s-icon">🌐</div>
+      <div class="s-title">Digital Transformation</div>
+      <div class="s-desc">Navigate the digital landscape with a clear roadmap — technology that serves your strategy, not the other way around.</div>
+      <ul class="s-list">
+        <li>Digital maturity assessment</li>
+        <li>Technology selection</li>
+        <li>Data & analytics strategy</li>
+        <li>Automation opportunities</li>
+      </ul>
+    </div>
+    <div class="service-card reveal">
+      <div class="s-num">06</div>
+      <div class="s-icon">👥</div>
+      <div class="s-title">Leadership & Talent</div>
+      <div class="s-desc">Build the leadership capability and organisational culture that turns good strategies into great results.</div>
+      <ul class="s-list">
+        <li>Leadership coaching & development</li>
+        <li>Talent strategy & planning</li>
+        <li>Culture & engagement</li>
+        <li>Succession planning</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="section-header" style="margin-bottom:0">
+    <div>
+      <div class="section-tag"><span>How We Work</span></div>
+      <div class="section-title">A Clear, <em>Proven</em> Process</div>
+    </div>
+  </div>
+  <div class="process-steps">
+    <div class="step reveal">
+      <div class="step-circle">🔍<div class="step-num">1</div></div>
+      <div class="step-title">Discover</div>
+      <div class="step-desc">Deep-dive into your business, challenges, and goals through structured discovery sessions with key stakeholders.</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-circle">🗺️<div class="step-num">2</div></div>
+      <div class="step-title">Diagnose</div>
+      <div class="step-desc">Analyse data, benchmark against best practice, and identify the root causes — not just the symptoms.</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-circle">✏️<div class="step-num">3</div></div>
+      <div class="step-title">Design</div>
+      <div class="step-desc">Co-create practical, tailored solutions with your team — built for your context, not borrowed from a textbook.</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-circle">🚀<div class="step-num">4</div></div>
+      <div class="step-title">Deliver</div>
+      <div class="step-desc">Implement alongside you, track progress rigorously, and adapt as needed until results are real and lasting.</div>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section class="industries" id="industries">
+  <div class="section-tag"><span>Sectors We Serve</span></div>
+  <div class="section-title">Deep Expertise Across <em>Key Industries</em></div>
+  <div class="ind-grid">
+    <div class="ind-card reveal">
+      <span class="ind-icon">🏦</span>
+      <div class="ind-title">Financial Services</div>
+      <div class="ind-desc">Banking, insurance, asset management, and fintech — navigating regulation while driving growth.</div>
+    </div>
+    <div class="ind-card reveal">
+      <span class="ind-icon">🏥</span>
+      <div class="ind-title">Healthcare</div>
+      <div class="ind-desc">Hospitals, pharmaceuticals, and health tech — improving outcomes and operational efficiency.</div>
+    </div>
+    <div class="ind-card reveal">
+      <span class="ind-icon">🛒</span>
+      <div class="ind-title">Retail & Consumer</div>
+      <div class="ind-desc">Omnichannel strategy, supply chain resilience, and customer experience transformation.</div>
+    </div>
+    <div class="ind-card reveal">
+      <span class="ind-icon">🏭</span>
+      <div class="ind-title">Manufacturing</div>
+      <div class="ind-desc">Lean operations, Industry 4.0 readiness, and supply chain optimisation at scale.</div>
+    </div>
+    <div class="ind-card reveal">
+      <span class="ind-icon">🏗️</span>
+      <div class="ind-title">Real Estate</div>
+      <div class="ind-desc">Portfolio strategy, development feasibility, and asset management improvement.</div>
+    </div>
+    <div class="ind-card reveal">
+      <span class="ind-icon">🎓</span>
+      <div class="ind-title">Education</div>
+      <div class="ind-desc">Institutional strategy, governance, and operational transformation for schools and universities.</div>
+    </div>
+    <div class="ind-card reveal">
+      <span class="ind-icon">🌍</span>
+      <div class="ind-title">Public Sector</div>
+      <div class="ind-desc">Government agencies, NGOs, and social enterprises driving meaningful public impact.</div>
+    </div>
+    <div class="ind-card reveal">
+      <span class="ind-icon">⚡</span>
+      <div class="ind-title">Energy & Utilities</div>
+      <div class="ind-desc">Energy transition strategy, regulatory navigation, and infrastructure optimisation.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-header">
+    <div>
+      <div class="section-tag"><span>Client Voices</span></div>
+      <div class="section-title">What Our Clients <em>Say</em></div>
+    </div>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Solutions at Fingertips didn't just hand us a report and leave. They worked with us through implementation, and the results were tangible within the first quarter. Exceptional team.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">SR</div>
+        <div><div class="testi-name">Sarah Rahman</div><div class="testi-role">CEO, Meridian Financial Group</div></div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <div class="testi-quote">"</div>
+      <p class="testi-text">We engaged them to help with a complex operational restructure. Their approach was structured, their communication was excellent, and the outcome exceeded what we thought was possible.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">JA</div>
+        <div><div class="testi-name">James Alderton</div><div class="testi-role">COO, Horizon Manufacturing</div></div>
+      </div>
+    </div>
+    <div class="testi-card reveal">
+      <div class="testi-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <div class="testi-quote">"</div>
+      <p class="testi-text">What I appreciated most was their honesty. They told us what we needed to hear, not what we wanted to hear. That's rare and invaluable in a consulting partner.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">PK</div>
+        <div><div class="testi-name">Priya Kapoor</div><div class="testi-role">Director of Strategy, NovaCare Health</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-band">
+  <div>
+    <h2>Ready to Unlock Your<br/><em>Organisation's Full Potential?</em></h2>
+    <p>Start with a free 30-minute strategy consultation. No obligation, no sales pitch — just an honest conversation about where you are and where you want to be.</p>
+  </div>
+  <div class="cta-btns">
+    <a href="#contact" class="btn-white">Book Free Consultation</a>
+    <a href="#services" style="color:rgba(255,255,255,0.7);font-size:0.8rem;text-decoration:none;letter-spacing:0.05em;">View All Services →</a>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-info">
+    <div class="section-tag"><span>Get in Touch</span></div>
+    <h2>Let's Start a <em>Conversation</em></h2>
+    <p>Whether you have a specific challenge in mind or just want to explore possibilities, we're here to listen. Reach out and a senior consultant will respond within one business day.</p>
+    <div class="contact-details">
+      <div class="contact-item">
+        <div class="contact-item-icon">📍</div>
+        <div><div class="contact-item-label">Office</div><div class="contact-item-text">1 Canary Wharf, London, E14 5AB, UK</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📧</div>
+        <div><div class="contact-item-label">Email</div><div class="contact-item-text">hello@solutionsatfingertips.com</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📞</div>
+        <div><div class="contact-item-label">Phone</div><div class="contact-item-text">+44 20 7946 0800</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">🕐</div>
+        <div><div class="contact-item-label">Hours</div><div class="contact-item-text">Monday – Friday, 9:00 am – 6:00 pm GMT</div></div>
+      </div>
+    </div>
+  </div>
+  <form class="contact-form" onsubmit="handleSubmit(event)">
+    <div class="form-row">
+      <div class="form-group"><label>First Name</label><input type="text" placeholder="John" required/></div>
+      <div class="form-group"><label>Last Name</label><input type="text" placeholder="Smith" required/></div>
+    </div>
+    <div class="form-group"><label>Email Address</label><input type="email" placeholder="john@company.com" required/></div>
+    <div class="form-group"><label>Company</label><input type="text" placeholder="Your organisation"/></div>
+    <div class="form-group">
+      <label>Service of Interest</label>
+      <select>
+        <option value="">Select a service...</option>
+        <option>Strategy & Planning</option>
+        <option>Operations & Efficiency</option>
+        <option>Change Management</option>
+        <option>Financial Advisory</option>
+        <option>Digital Transformation</option>
+        <option>Leadership & Talent</option>
+        <option>Other / Not Sure Yet</option>
+      </select>
+    </div>
+    <div class="form-group"><label>Your Message</label><textarea placeholder="Tell us a little about your challenge or what you're looking to achieve..."></textarea></div>
+    <button type="submit" class="btn-submit">Send Message →</button>
+  </form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="logo">Solutions<span>at</span>Fingertips</span>
+      <p>A boutique management consultancy helping organisations transform complexity into clarity, and ambition into results.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Strategy & Planning</a></li>
+        <li><a href="#services">Operations</a></li>
+        <li><a href="#services">Change Management</a></li>
+        <li><a href="#services">Financial Advisory</a></li>
+        <li><a href="#services">Digital Transformation</a></li>
+        <li><a href="#services">Leadership & Talent</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#process">Our Process</a></li>
+        <li><a href="#industries">Industries</a></li>
+        <li><a href="#contact">Careers</a></li>
+        <li><a href="#contact">Press</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">hello@solutionsatfingertips.com</a></li>
+        <li><a href="#">+44 20 7946 0800</a></li>
+        <li><a href="#contact">Book a Consultation</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Solutions at Fingertips Ltd. All rights reserved.</p>
+    <div class="footer-socials">
+      <a href="#" class="social-btn" aria-label="LinkedIn">in</a>
+      <a href="#" class="social-btn" aria-label="Twitter">𝕏</a>
+      <a href="#" class="social-btn" aria-label="Email">✉</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Smooth nav active state
+const navLinks = document.querySelectorAll('.nav-links a:not(.nav-cta)');
+const sections = document.querySelectorAll('section[id], div[id]');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
+  navLinks.forEach(a => {
+    a.style.color = a.getAttribute('href') === '#' + current ? 'var(--gold)' : '';
+  });
+});
+
+// Form submit
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.btn-submit');
+  btn.textContent = 'Message Sent ✓';
+  btn.style.background = '#1a6b3c';
+  btn.style.borderColor = '#1a6b3c';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.textContent = 'Send Message →';
+    btn.style.background = '';
+    btn.style.borderColor = '';
+    btn.disabled = false;
+    e.target.reset();
+  }, 3000);
+}
+</script>
+</body>
+</html>
